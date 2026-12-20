@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MISSION NOËL — Salle d'attente</title>
+<style>
+:root{--gold:#ffd978;--cream:#fff7e7;--red:#a51e2d;--green:#164b3b}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Georgia,"Times New Roman",serif;color:var(--cream)}
+body{min-height:100vh;overflow-x:hidden;background:radial-gradient(ellipse at 50% 70%,#254b60 0,#10263e 45%,#071426 100%);display:flex;align-items:center;justify-content:center;padding:24px}
+.sky{position:fixed;inset:0;overflow:hidden;pointer-events:none}.moon{position:absolute;right:13%;top:9%;width:82px;height:82px;border-radius:50%;background:#fff0c8;box-shadow:0 0 35px 12px #ffe9ae88}
+.star{position:absolute;color:#fff4c4;animation:twinkle 2.4s infinite alternate}@keyframes twinkle{to{opacity:.25;transform:scale(.7)}}
+.snow{position:absolute;top:-20px;color:#fff;opacity:.8;animation:fall linear infinite}@keyframes fall{to{transform:translateY(110vh) translateX(35px);opacity:.2}}
+.scene{position:fixed;bottom:0;left:0;right:0;height:35vh;pointer-events:none;opacity:.92}.hill{position:absolute;bottom:-8vh;width:65vw;height:26vh;background:#e8f1f0;border-radius:50% 50% 0 0}.hill.one{left:-10vw}.hill.two{right:-12vw;height:20vh}
+.village{position:absolute;bottom:8vh;left:50%;transform:translateX(-50%);display:flex;align-items:end;gap:14px}.house{position:relative;width:120px;height:95px;background:#573b3b;border:4px solid #39252a;box-shadow:inset 0 0 20px #0006}.house:before{content:"";position:absolute;left:-13px;top:-45px;width:135px;height:65px;background:#8e3037;clip-path:polygon(50% 0,100% 100%,0 100%);border-bottom:7px solid #f5eee0}.window{position:absolute;bottom:18px;left:18px;width:25px;height:31px;background:#ffd36c;box-shadow:0 0 20px #ffcf65}.door{position:absolute;right:15px;bottom:0;width:28px;height:49px;background:#2c252a}.tower{height:145px;width:90px;background:#5a3b3b;border:4px solid #35252a;position:relative}.tower:before{content:"";position:absolute;left:-12px;top:-55px;width:105px;height:65px;background:#a62d37;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.panel{position:relative;z-index:2;width:min(760px,100%);text-align:center;padding:34px 30px 28px;border:1px solid #e8c77a88;border-radius:26px;background:linear-gradient(145deg,#102b31ef,#0a1c2def);box-shadow:0 22px 80px #0008,inset 0 0 35px #e6bd4b13;backdrop-filter:blur(8px)}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;font:700 12px Arial,sans-serif;color:var(--gold)}h1{font-size:clamp(38px,8vw,72px);line-height:.98;margin:13px 0 8px;color:#fff2c9;text-shadow:0 4px 0 #70351d,0 0 28px #ffd36b66}.subtitle{font-size:clamp(16px,2.5vw,21px);color:#e8e4d8;margin:0 auto 25px;max-width:570px}
+.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:590px;margin:0 auto 24px}.unit{padding:14px 6px;border:1px solid #e8c77a88;border-radius:13px;background:#071b28}.number{display:block;font:700 clamp(28px,6vw,43px) Arial,sans-serif;color:var(--gold);font-variant-numeric:tabular-nums}.label{font:11px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#d7d2c5}
+.message{font-size:19px;color:#fff4d8;margin:18px 0 8px}.small{font:13px Arial,sans-serif;color:#c5d0d0;line-height:1.6}.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:20px 0 8px}button{border:1px solid #e7c56e;border-radius:999px;padding:12px 19px;background:#a51e2d;color:white;font-weight:700;cursor:pointer;letter-spacing:.04em}button.secondary{background:#173e3a;color:#ffe9ad}button:hover{filter:brightness(1.13);transform:translateY(-1px)}.credit{margin-top:22px;font:12px Arial,sans-serif;color:#b9c8c8}.access{color:var(--gold);font-style:italic}
+@media(max-width:520px){body{padding:12px}.panel{padding:26px 15px}.timer{gap:6px}.unit{padding:12px 2px}.label{font-size:9px;letter-spacing:.1em}.house{width:85px;height:72px}.tower{height:105px;width:65px}}
+</style>
+</head>
+<body>
+<div class="sky" id="sky"><div class="moon"></div></div>
+<div class="scene"><div class="hill one"></div><div class="hill two"></div><div class="village"><div class="house"><i class="window"></i><i class="door"></i></div><div class="tower"><i class="window"></i></div><div class="house"><i class="window"></i><i class="door"></i></div></div></div>
+<main class="panel">
+<div class="eyebrow">Le Pôle Nord présente</div>
+<h1>MISSION<br>NOËL</h1>
+<p class="subtitle">Une aventure extraordinaire se prépare… Le Père Noël a besoin de vous pour sauver Noël !</p>
+<div class="eyebrow">Ouverture de la mission — 24 décembre 2026 à 20 h 00</div>
+<div class="timer" aria-label="Compte à rebours">
+<div class="unit"><span class="number" id="days">--</span><span class="label">Jours</span></div>
+<div class="unit"><span class="number" id="hours">--</span><span class="label">Heures</span></div>
+<div class="unit"><span class="number" id="minutes">--</span><span class="label">Minutes</span></div>
+<div class="unit"><span class="number" id="seconds">--</span><span class="label">Secondes</span></div>
+</div>
+<p class="message" id="mainMessage">Les équipes, préparez-vous… La mission va bientôt commencer !</p>
+<p class="small access" id="accessMessage">Accès à la mission bientôt disponible…</p>
+<div class="controls"><button class="secondary" id="sound">♫ Activer l'ambiance</button></div>
+<p class="small">Gardez votre sang-froid, ouvrez l'œil et faites équipe. Les lutins farceurs vous observez peut-être…</p>
+<div class="credit">Organisé par Noham Acharki · Pôle Nord, sous les étoiles</div>
+</main>
+<script>
+const target=Date.parse('2026-12-24T20:00:00+01:00');
+const $=id=>document.getElementById(id);
+function tick(){
+ const diff=target-Date.now();
+ if(diff<=0){['days','hours','minutes','seconds'].forEach(id=>$(id).textContent='00');$('mainMessage').textContent='La mission commence maintenant !';$('accessMessage').textContent='Préparez-vous à rejoindre la mission.';return;}
+ const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);
+ $('days').textContent=String(d).padStart(2,'0');$('hours').textContent=String(h).padStart(2,'0');$('minutes').textContent=String(m).padStart(2,'0');$('seconds').textContent=String(s).padStart(2,'0');
+}
+tick();setInterval(tick,250);
+const sky=$('sky');
+for(let i=0;i<75;i++){let e=document.createElement('span');e.className='snow';e.textContent=Math.random()>.5?'❄':'·';e.style.left=Math.random()*100+'%';e.style.animationDuration=(7+Math.random()*12)+'s';e.style.animationDelay=(-Math.random()*18)+'s';e.style.fontSize=(8+Math.random()*13)+'px';sky.appendChild(e)}
+for(let i=0;i<35;i++){let e=document.createElement('span');e.className='star';e.textContent='✦';e.style.left=Math.random()*100+'%';e.style.top=Math.random()*60+'%';e.style.animationDelay=Math.random()*3+'s';e.style.fontSize=(7+Math.random()*12)+'px';sky.appendChild(e)}
+let audio=null,playing=false;
+$('sound').addEventListener('click',()=>{if(!playing){audio=new (window.AudioContext||window.webkitAudioContext)();let master=audio.createGain();master.gain.value=.025;master.connect(audio.destination);[261.63,329.63,392,523.25].forEach(f=>{let o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=f;g.gain.value=.12;o.connect(g);g.connect(master);o.start();});playing=true;$('sound').textContent='♫ Ambiance activée';}else{if(audio)audio.close();playing=false;$('sound').textContent="♫ Activer l'ambiance";}});
+</script>
+</body>
+</html>
